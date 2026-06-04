@@ -209,18 +209,16 @@ export default function DashboardPage() {
           
         </div>
 
-        {/* Global KPI Cards — hidden in Customer Intelligence view */}
-        {selectedChartGroup !== 'customer-intelligence' && (
-          <div className="mb-6">
-            <GlobalKPICards />
-            <div className="mt-3 flex items-start gap-2 rounded-md border border-amber-300 bg-amber-50 px-4 py-3">
-              <span className="text-amber-600 font-bold text-sm shrink-0">NOTE:</span>
-              <p className="text-sm text-amber-900">
-                All the data in the dashboard is demo data. No real-world data is related to this.
-              </p>
-            </div>
+        {/* KPI cards (market views) + demo data notice (all views) */}
+        <div className="mb-6">
+          {selectedChartGroup !== 'customer-intelligence' && <GlobalKPICards />}
+          <div className={`flex items-start gap-2 rounded-md border border-amber-300 bg-amber-50 px-4 py-3${selectedChartGroup !== 'customer-intelligence' ? ' mt-3' : ''}`}>
+            <span className="text-amber-600 font-bold text-sm shrink-0">NOTE:</span>
+            <p className="text-sm text-amber-900">
+              All the data in the dashboard is demo data. No real-world data is related to this.
+            </p>
           </div>
-        )}
+        </div>
 
 
         <div className="grid grid-cols-12 gap-6">
