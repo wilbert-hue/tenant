@@ -1,63 +1,40 @@
 {
   "Global": {
-    "By Type": {
-      "Sub-Normothermic Perfusion (20–34°C)": {},
-      "Warm or Normothermic Perfusion (35–37°C)": {}
+    "By Billing Coverage": {
+      "Single Utility Billing Software": {},
+      "Multi Utility Billing Software": {},
+      "Common Area Utility Cost Allocation Software": {}
     },
-    "By Organ Type": {
-      "Liver": {},
-      "Heart": {},
-      "Lung": {},
-      "Kidney": {},
-      "Others (Pancreas, Small bowel / Intestine, Composite Tissues / Limb Perfusion (emerging use cases))": {}
+    "By Utility Type": {
+      "Electricity": {},
+      "Water": {},
+      "Gas": {},
+      "Central Heating and Cooling": {}
     },
-    "Application / Use Case": {
-      "Organ Preservation": {},
-      "Viability Assessment": {},
-      "Physiologic Transport": {},
-      "Reconditioning Marginal Organs": {},
-      "Others (Research Use / Protocol development)": {}
+    "By Meter Reading Technology": {
+      "Manual Meter Reading Integrated Systems": {},
+      "Automated Meter Reading Systems": {},
+      "Advanced Metering Infrastructure and Smart Meter Systems": {}
     },
-    "By End User": {
-      "Hospitals & Clinics": {},
-      "Specialty Clinic/Centers": {},
-      "Transplant Centers": {},
-      "Others (Research Institutes/Centers, Organ Procurement Organizations, etc.)": {}
+    "By Deployment Model": {
+      "Cloud Based Solutions": {},
+      "On Premise Solutions": {}
+    },
+    "By Commercial Model": {
+      "Licensed Software": {},
+      "Subscription Based Software Platforms": {},
+      "Managed Billing Services": {}
+    },
+    "By Property Type": {
+      "Residential Apartment Complexes": {},
+      "Commercial Office Buildings": {},
+      "Retail and Mixed Use Properties": {},
+      "Industrial and Logistics Facilities": {},
+      "Student Housing and Dormitories": {},
+      "Serviced Apartments and Long Stay Accommodation Properties": {}
     },
     "By Region": {
-      "North America": {
-        "U.S.": {},
-        "Canada": {}
-      },
-      "Europe": {
-        "U.K.": {},
-        "Germany": {},
-        "Italy": {},
-        "France": {},
-        "Spain": {},
-        "Russia": {},
-        "Rest of Europe": {}
-      },
-      "Asia Pacific": {
-        "China": {},
-        "India": {},
-        "Japan": {},
-        "South Korea": {},
-        "ASEAN": {},
-        "Australia": {},
-        "Rest of Asia Pacific": {}
-      },
-      "Latin America": {
-        "Brazil": {},
-        "Argentina": {},
-        "Mexico": {},
-        "Rest of Latin America": {}
-      },
-      "Middle East & Africa": {
-        "GCC": {},
-        "South Africa": {},
-        "Rest of Middle East & Africa": {}
-      }
+      "Turkey": {}
     }
   }
 }

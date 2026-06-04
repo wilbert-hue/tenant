@@ -82,7 +82,7 @@ export function GroupedBarChart({ title, height = 400 }: GroupedBarChartProps) {
       const level1Records = dataset.filter(record =>
         record.aggregation_level === 1 &&
         record.segment_type === filters.segmentType &&
-        (filters.geographies.length === 0 || filters.geographies.includes(record.geography))
+        (filters.geographies.length > 0 && filters.geographies.includes(record.geography))
       )
 
       // Merge level 1 records with filtered data, avoiding duplicates

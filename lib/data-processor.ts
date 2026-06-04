@@ -239,9 +239,9 @@ export function filterData(
     // - "By Region" data exists under regional geographies (North America, Europe, etc.), NOT under Global
     // - The segments themselves ARE the geographical breakdown (e.g., U.S. under North America > By Region)
     // - Filtering by geography would incorrectly exclude all records when "Global" is selected
-    let geoMatch = filters.geographies.length === 0 ||
-      filters.geographies.includes(record.geography) ||
-      isRegionalSegmentType // Skip geography filter for regional segment types
+    // Require explicit geography selection — empty selection shows no data
+    let geoMatch = isRegionalSegmentType ||
+      (filters.geographies.length > 0 && filters.geographies.includes(record.geography))
 
     // Also match if the record's parent geography is in the selected list
     // This allows selecting "North America" to include U.S., Canada records
@@ -560,7 +560,7 @@ export function filterData(
   if (typeof window !== 'undefined') {
     const sampleRecord = data[0]
     if (sampleRecord) {
-      const geoMatch = filters.geographies.length === 0 || filters.geographies.includes(sampleRecord.geography)
+      const geoMatch = filters.geographies.length > 0 && filters.geographies.includes(sampleRecord.geography)
       const segTypeMatch = sampleRecord.segment_type === filters.segmentType
       const levelMatch = effectiveAggregationLevel === null || sampleRecord.aggregation_level === effectiveAggregationLevel
       

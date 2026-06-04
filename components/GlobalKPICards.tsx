@@ -12,12 +12,12 @@ export function GlobalKPICards() {
     if (!data) return null
 
     // Use current filters to determine what to show
-    // Get target geography from filters - use all selected geographies or use all geographies
-    const allGeographies = data.dimensions.geographies.all_geographies || []
-    // If no geographies are selected, we'll use all geographies (empty array means no filter)
-    let selectedGeographies = filters.geographies.length > 0 
-      ? filters.geographies // Use all selected geographies
-      : [] // Empty array means we'll show data for all geographies
+    // Require explicit geography selection
+    if (filters.geographies.length === 0) {
+      return null
+    }
+
+    const selectedGeographies = filters.geographies
     
     // Get segment type from filters (or use first segment type)
     const segmentTypes = Object.keys(data.dimensions.segments)
@@ -56,47 +56,7 @@ export function GlobalKPICards() {
       record.is_aggregated === false
     )
 
-    // If no records match the current filters, try a fallback approach
-    // First, try without geography filter if geographies were selected
-    if (globalRecords.length === 0 && selectedGeographies.length > 0) {
-      // Try with all geographies for this segment type
-      const allRecordsForSegmentType = dataset.filter(record => {
-        if (targetSegmentType && record.segment_type !== targetSegmentType) {
-          return false
-        }
-        return true
-      })
-      
-      const leafRecords = allRecordsForSegmentType.filter(record => 
-        record.is_aggregated === false
-      )
-      
-      if (leafRecords.length > 0) {
-        globalRecords = leafRecords
-        // Update selected geographies to reflect that we're showing all geographies
-        selectedGeographies = []
-      }
-    }
-
-    // If still no records, try with just the segment type and any geography
-    if (globalRecords.length === 0 && targetSegmentType) {
-      const allRecordsForSegmentType = dataset.filter(record => {
-        return record.segment_type === targetSegmentType
-      })
-      
-      const leafRecords = allRecordsForSegmentType.filter(record => 
-        record.is_aggregated === false
-      )
-      
-      if (leafRecords.length > 0) {
-        globalRecords = leafRecords
-        selectedGeographies = []
-      }
-    }
-
-    // If still no records, return null (no data available for this segment type)
     if (globalRecords.length === 0) {
-      console.warn('No KPI data available for segment type:', targetSegmentType, 'with geographies:', selectedGeographies)
       return null
     }
 
@@ -141,19 +101,12 @@ export function GlobalKPICards() {
     const marketSizeEndDisplay = marketSizeEnd
     const absoluteGrowthDisplay = absoluteGrowth
 
-    // Build descriptive labels
-    // Note: selectedGeographies might be empty if we fell back to showing all geographies
-    const actualSelectedGeographies = filters.geographies.length > 0 ? filters.geographies : []
     const dataTypeLabel = filters.dataType === 'value' ? 'Market Size' : 'Market Volume'
+    const marketName = data.metadata.market_name || 'Market'
 
-    // Get market name from metadata, fallback to "Global Market"
-    const marketName = data.metadata.market_name || 'Global Market'
-
-    const geographyLabel = actualSelectedGeographies.length === 0
-      ? `Global ${marketName}`
-      : actualSelectedGeographies.length === 1
-      ? `${actualSelectedGeographies[0]} ${marketName}`
-      : `${actualSelectedGeographies.length} Geographies ${marketName}`
+    const geographyLabel = selectedGeographies.length === 1
+      ? `${selectedGeographies[0]} ${marketName}`
+      : `${selectedGeographies.length} Geographies ${marketName}`
     const segmentTypeLabel = targetSegmentType || 'All Segments'
 
     return {

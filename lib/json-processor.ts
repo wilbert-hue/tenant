@@ -1359,12 +1359,15 @@ export async function processJsonDataAsync(
       return geographiesWithData.has(g)
     })
 
+    // Exclude "Global" from user-selectable geographies — country/region data only
+    const selectableGeographies = filteredGeographies.filter(g => g !== 'Global')
+
     // Build geography dimension with full hierarchy
     const geographyDimension: GeographyDimension = {
-      global: filteredGeographies.filter(g => !regionGeographies.includes(g) && !allCountries.includes(g)),
+      global: selectableGeographies.filter(g => !regionGeographies.includes(g) && !allCountries.includes(g)),
       regions: regionGeographies,
       countries: regionToCountries,
-      all_geographies: filteredGeographies
+      all_geographies: selectableGeographies
     }
 
     console.log(`Geography dimension built with ${geographies.length} geographies:`, geographies)
@@ -1472,9 +1475,9 @@ export async function processJsonDataAsync(
     
     // Build metadata
     const metadata: Metadata = {
-      market_name: 'Normothermic Machine Perfusion Market',
+      market_name: 'Tenant Billing Software Market',
       market_type: 'Market Analysis',
-      industry: 'Healthcare & Pharmaceuticals',
+      industry: 'Utility Billing Software',
       years: allYears,
       start_year: startYear,
       base_year: baseYear,

@@ -88,8 +88,11 @@ function getDefaultFilters(data: ComparisonData | null): FilterState {
   const baseYear = data.metadata.base_year
   const forecastYear = data.metadata.forecast_year
   
-  // Get first geography for default view
-  const firstGeography = data.dimensions.geographies.all_geographies?.[0] || ''
+  // Get default geography (prefer Turkey, exclude Global)
+  const selectableGeographies = (data.dimensions.geographies.all_geographies || []).filter(g => g !== 'Global')
+  const defaultGeography = selectableGeographies.includes('Turkey')
+    ? 'Turkey'
+    : selectableGeographies[0] || ''
   
   // Get first few segments from the first segment type (for default view)
   const segmentDimension = data.dimensions.segments[firstSegmentType]
@@ -102,7 +105,7 @@ function getDefaultFilters(data: ComparisonData | null): FilterState {
   }
 
   return {
-    geographies: firstGeography ? [firstGeography] : [],
+    geographies: defaultGeography ? [defaultGeography] : [],
     segments: firstSegments,
     segmentType: firstSegmentType,
     yearRange: [baseYear, Math.min(baseYear + 4, forecastYear)],
@@ -135,8 +138,11 @@ function getDefaultOpportunityFilters(data: ComparisonData | null): FilterState 
   const baseYear = data.metadata.base_year
   const forecastYear = data.metadata.forecast_year
   
-  // For opportunity matrix, default to first geography (usually India or global)
-  const firstGeography = data.dimensions.geographies.all_geographies?.[0] || ''
+  // For opportunity matrix, default to Turkey (exclude Global)
+  const selectableGeographies = (data.dimensions.geographies.all_geographies || []).filter(g => g !== 'Global')
+  const defaultGeography = selectableGeographies.includes('Turkey')
+    ? 'Turkey'
+    : selectableGeographies[0] || ''
   
   // For opportunity matrix, don't pre-select segments - let user select them
   // This avoids issues where segments don't match the actual data structure
@@ -150,7 +156,7 @@ function getDefaultOpportunityFilters(data: ComparisonData | null): FilterState 
   }
 
   return {
-    geographies: firstGeography ? [firstGeography] : [],
+    geographies: defaultGeography ? [defaultGeography] : [],
     segments: segments, // Empty = show all segments (don't pre-filter)
     segmentType: firstSegmentType,
     yearRange: [baseYear, forecastYear], // Full forecast range for CAGR calculation
@@ -302,6 +308,7 @@ export const useDashboardStore = create<DashboardStore>((set, get) => ({
         } else {
           newGeographies = state.filters.geographies
         }
+        newGeographies = newGeographies.filter(g => g !== 'Global')
         
         // Preserve existing values - don't allow null/undefined to overwrite unless explicitly set
         const updatedFilters: FilterState = {
@@ -348,7 +355,7 @@ export const useDashboardStore = create<DashboardStore>((set, get) => ({
         // Only update aggregationLevel if it's explicitly provided (including null)
         ...(newFilters.aggregationLevel !== undefined && { aggregationLevel: newFilters.aggregationLevel }),
         // For other filters, merge but preserve existing values
-        ...(newFilters.geographies !== undefined && { geographies: newFilters.geographies || [] }),
+        ...(newFilters.geographies !== undefined && { geographies: (newFilters.geographies || []).filter(g => g !== 'Global') }),
         ...(newFilters.segments !== undefined && { segments: newFilters.segments || [] }),
         ...(newFilters.segmentType !== undefined && { segmentType: newFilters.segmentType || '' }),
         ...(newFilters.yearRange !== undefined && { yearRange: newFilters.yearRange || [2026, 2033] }),
@@ -456,7 +463,7 @@ export const useDashboardStore = create<DashboardStore>((set, get) => ({
     set((state) => {
       const updatedFilters: FilterState = {
         ...state.opportunityFilters,
-        ...(newFilters.geographies !== undefined && { geographies: newFilters.geographies || [] }),
+        ...(newFilters.geographies !== undefined && { geographies: (newFilters.geographies || []).filter(g => g !== 'Global') }),
         ...(newFilters.segments !== undefined && { segments: newFilters.segments || [] }),
         ...(newFilters.segmentType !== undefined && { segmentType: newFilters.segmentType || '' }),
         ...(newFilters.yearRange !== undefined && { yearRange: newFilters.yearRange || [2021, 2033] }),
