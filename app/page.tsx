@@ -12,8 +12,6 @@ import { ComparisonTable } from '@/components/charts/ComparisonTable'
 import { WaterfallChart } from '@/components/charts/WaterfallChart'
 import { D3BubbleChartIndependent } from '@/components/charts/D3BubbleChartIndependent'
 import { CompetitiveIntelligence } from '@/components/charts/CompetitiveIntelligence'
-import CustomerIntelligenceHeatmap from '@/components/charts/CustomerIntelligenceHeatmap'
-import DistributorsIntelligence from '@/components/charts/DistributorsIntelligenceTable'
 import CustomerIntelligenceDatabase from '@/components/charts/CustomerIntelligenceDatabase'
 import { InsightsPanel } from '@/components/InsightsPanel'
 import { FilterPresets } from '@/components/filters/FilterPresets'
@@ -211,16 +209,18 @@ export default function DashboardPage() {
           
         </div>
 
-        {/* Global KPI Cards */}
-        <div className="mb-6">
-          <GlobalKPICards />
-          <div className="mt-3 flex items-start gap-2 rounded-md border border-amber-300 bg-amber-50 px-4 py-3">
-            <span className="text-amber-600 font-bold text-sm shrink-0">NOTE:</span>
-            <p className="text-sm text-amber-900">
-              All the data in the dashboard is demo data. No real-world data is related to this.
-            </p>
+        {/* Global KPI Cards — hidden in Customer Intelligence view */}
+        {selectedChartGroup !== 'customer-intelligence' && (
+          <div className="mb-6">
+            <GlobalKPICards />
+            <div className="mt-3 flex items-start gap-2 rounded-md border border-amber-300 bg-amber-50 px-4 py-3">
+              <span className="text-amber-600 font-bold text-sm shrink-0">NOTE:</span>
+              <p className="text-sm text-amber-900">
+                All the data in the dashboard is demo data. No real-world data is related to this.
+              </p>
+            </div>
           </div>
-        </div>
+        )}
 
 
         <div className="grid grid-cols-12 gap-6">
@@ -254,8 +254,12 @@ export default function DashboardPage() {
                   <CustomScrollbar containerRef={sidebarScrollRef}>
                     <div ref={sidebarScrollRef} className="overflow-y-auto pr-6 space-y-3 sidebar-scroll max-h-[calc(100vh-6rem)]">
                       <ChartGroupSelector />
-                      <FilterPresets />
-                      <EnhancedFilterPanel />
+                      {selectedChartGroup !== 'customer-intelligence' && (
+                        <>
+                          <FilterPresets />
+                          <EnhancedFilterPanel />
+                        </>
+                      )}
                     </div>
                   </CustomScrollbar>
                 </div>
@@ -380,18 +384,6 @@ export default function DashboardPage() {
                             🫧 Bubble Chart
                           </button>
                         )}
-                        {isChartVisible('customer-intelligence') && (
-                          <button
-                            onClick={() => setActiveTab('customer-intelligence')}
-                            className={`px-6 py-3 text-sm font-medium border-b-2 transition-colors ${
-                              activeTab === 'customer-intelligence'
-                                ? 'border-blue-500 text-blue-600'
-                                : 'border-transparent text-black hover:text-black hover:border-gray-300'
-                            }`}
-                          >
-                            👥 Customer Intelligence
-                          </button>
-                        )}
                         {isChartVisible('customer-intelligence-database') && (
                           <button
                             onClick={() => setActiveTab('customer-intelligence-database')}
@@ -401,7 +393,7 @@ export default function DashboardPage() {
                                 : 'border-transparent text-black hover:text-black hover:border-gray-300'
                             }`}
                           >
-                            👤 Customer Intelligence
+                            👥 Customer Database
                           </button>
                         )}
                       </>
@@ -494,28 +486,10 @@ export default function DashboardPage() {
                       </div>
                     )}
                     
-                    {activeTab === 'customer-intelligence' && (
-                      <div id="customer-intelligence-chart" className="space-y-8">
-                        <div>
-                          <CustomerIntelligenceHeatmap
-                            title="Customer Intelligence - Industry Category × Region"
-                            height={500}
-                          />
-                        </div>
-                        <div className="mt-8 pt-8 border-t border-gray-200">
-                          <DistributorsIntelligence
-                            title="Distributors Intelligence Database"
-                            height={500}
-                          />
-                        </div>
-                      </div>
-                    )}
-
                     {activeTab === 'customer-intelligence-database' && (
                       <div id="customer-intelligence-database-chart">
                         <CustomerIntelligenceDatabase
-                          title="Customer Intelligence Database"
-                          height={600}
+                          title="Turkey Tenant Billing Software — Customer Database"
                         />
                       </div>
                     )}
@@ -590,31 +564,10 @@ export default function DashboardPage() {
                       </div>
                     )}
                     
-                    {isChartVisible('customer-intelligence') && (
-                      <div className="space-y-8">
-                        <div className="border-b pb-8">
-                          <h3 className="text-lg font-semibold text-black mb-4">👥 Customer Intelligence</h3>
-                          <CustomerIntelligenceHeatmap
-                            title="Customer Intelligence - Industry Category × Region"
-                            height={450}
-                          />
-                        </div>
-                        <div>
-                          <h3 className="text-lg font-semibold text-black mb-4">📦 Distributors Intelligence Database</h3>
-                          <DistributorsIntelligence
-                            title="Distributors Intelligence Database"
-                            height={500}
-                          />
-                        </div>
-                      </div>
-                    )}
-
                     {isChartVisible('customer-intelligence-database') && (
                       <div className="border-b pb-8">
-                        <h3 className="text-lg font-semibold text-black mb-4">👤 Customer Intelligence Database</h3>
                         <CustomerIntelligenceDatabase
-                          title="Customer Intelligence Database"
-                          height={600}
+                          title="Turkey Tenant Billing Software — Customer Database"
                         />
                       </div>
                     )}
